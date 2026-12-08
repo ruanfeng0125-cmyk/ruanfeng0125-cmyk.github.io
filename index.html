@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>低转高项目月度拍标汇总分析报告 — 2026年7-11月</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzJEN0JDNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFBNEY5NCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+PHJlY3QgeD0iMTEiIHk9IjM1IiB3aWR0aD0iOSIgaGVpZ2h0PSIxNyIgcng9IjIiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjI3IiB5PSIyNyIgd2lkdGg9IjkiIGhlaWdodD0iMjUiIHJ4PSIyIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNDMiIHk9IjE4IiB3aWR0aD0iOSIgaGVpZ2h0PSIzNCIgcng9IjIiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOCIvPjxwYXRoIGQ9Ik0xMiAyNSBMMjggMTcgTDQwIDIxIEw1MyAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZEMjdBIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=="/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+:root {
+  --bg-page: #eef1f6;
+  --bg-card: #ffffff;
+  --bg-soft: #f7f8fb;
+  --bg-header: linear-gradient(135deg, #1A4F94 0%, #2D7BC4 55%, #4A90D9 100%);
+  --text-1: #1a2233;
+  --text-2: #5a6577;
+  --text-3: #9aa3b2;
+  --border: #eaecf1;
+  --border-2: #d8dce5;
+  --c-hongen: #1A5FB4;
+  --c-hongen-l: #4A90D9;
+  --c-junge: #C77B1F;
+  --c-junge-l: #E8A84B;
+  --c-roi: #6B5BC7;
+  --c-actual: #E85D3A;
+  --c-cost: #1A9E6E;
+  --c-target: #7BAFD4;
+  --r-up: #E85D3A;
+  --r-down: #1A9E6E;
+  --shadow-sm: 0 1px 2px rgba(26,34,51,0.04), 0 1px 3px rgba(26,34,51,0.06);
+  --shadow-md: 0 4px 12px rgba(26,34,51,0.06), 0 2px 4px rgba(26,34,51,0.04);
+  --shadow-lg: 0 10px 30px rgba(26,34,51,0.08), 0 4px 12px rgba(26,34,51,0.05);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-1);
+  line-height: 1.65;
+  font-size: 13px;
+  padding: 28px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+.report {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.report-header {
+  background: var(--bg-header);
+  padding: 36px 36px 28px;
+  color: #fff;
+}
+.report-header h1 {
+  font-size: 22px; font-weight: 600; margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.report-header .subtitle {
+  font-size: 12.5px; color: rgba(255,255,255,0.7);
+  font-weight: 300; letter-spacing: 0.3px;
+}
+.report-header .meta-tags {
+  margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+}
+.report-header .tag {
+  font-size: 11px; padding: 3px 10px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px; color: rgba(255,255,255,0.85);
+}
+.report-body { padding: 32px 36px 36px; }
+.section { margin-bottom: 32px; }
+.section-title {
+  font-size: 15px; font-weight: 600; margin-bottom: 16px;
+  color: var(--text-1);
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  background: linear-gradient(135deg, var(--c-hongen), var(--c-hongen-l));
+  color: #fff; border-radius: 7px; font-size: 12px; font-weight: 600;
+  box-shadow: 0 2px 6px rgba(26,95,180,0.3);
+}
+.section-title .bar {
+  flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-2), transparent);
+}
+
+/* 表格 */
+.tbl {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: 12px; border-radius: var(--radius-sm); overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.tbl th {
+  background: #f0f2f7; color: var(--text-2);
+  font-weight: 600; padding: 11px 10px; text-align: right;
+  border-bottom: 2px solid var(--border-2); white-space: nowrap;
+  font-size: 11.5px; letter-spacing: 0.2px;
+}
+.tbl th:first-child, .tbl td:first-child { text-align: left; font-weight: 600; padding-left: 14px; }
+.tbl td {
+  padding: 10px 10px; text-align: right; border-bottom: 1px solid var(--border);
+  white-space: nowrap; color: var(--text-1);
+}
+.tbl tbody tr:nth-child(even) { background: var(--bg-soft); }
+.tbl tbody tr:hover { background: #eef3fb; transition: background 0.15s; }
+.tbl tr.total td {
+  font-weight: 700; border-top: 2px solid var(--c-hongen);
+  background: #e8eef7 !important; color: var(--text-1);
+}
+.tbl tr.sub td { font-weight: 400; color: var(--text-2); }
+.tbl tr.sub td:first-child { padding-left: 28px; }
+.tbl tr.delta td {
+  font-weight: 600; color: #B26A00; background: #FFF8E8 !important;
+  border-top: 2px solid #E8C84B;
+}
+.tbl tr.gap-row td { border: none; height: 8px; padding: 0; background: transparent !important; }
+.r-up { color: var(--r-up) !important; font-weight: 600 !important; }
+.r-down { color: var(--r-down) !important; font-weight: 600 !important; }
+
+/* 宽表横向滚动 + 紧凑排版（列数多时使用） */
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
+.tbl.tbl-dense { font-size: 11px; }
+.tbl.tbl-dense th { padding: 9px 6px; font-size: 10.5px; }
+.tbl.tbl-dense td { padding: 8px 6px; }
+.tbl.tbl-dense th:first-child, .tbl.tbl-dense td:first-child { padding-left: 10px; }
+.tbl.tbl-dense tr.sub td:first-child { padding-left: 20px; }
+.tbl tr.proj td { font-weight: 600; color: var(--text-1); background: #f4f6fa; }
+.tbl tr.ch td { font-size: 10.5px; color: var(--text-2); }
+.tbl tr.ch td:first-child { padding-left: 30px; }
+
+/* 图表卡片 */
+.chart-block {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px 24px; margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.chart-block:hover { box-shadow: var(--shadow-md); }
+.chart-title {
+  font-size: 14px; font-weight: 600; margin-bottom: 14px; color: var(--text-1);
+  display: flex; align-items: center; gap: 8px;
+}
+.chart-title::before {
+  content: ''; width: 4px; height: 16px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--c-hongen), var(--c-hongen-l));
+}
+.chart-legend {
+  display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px;
+  font-size: 11.5px; color: var(--text-2); font-weight: 500;
+}
+.chart-legend span { display: flex; align-items: center; gap: 5px; }
+.chart-legend .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.chart-legend .line { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.chart-wrapper { position: relative; width: 100%; }
+
+/* 一句话结论 */
+.insight {
+  display: flex; gap: 9px; align-items: flex-start;
+  font-size: 12px; line-height: 1.75; margin-top: 12px;
+  padding: 10px 14px; background: #F0F6FD;
+  border: 1px solid #D6E6F7; border-left: 4px solid #4A90D9;
+  border-radius: var(--radius-sm); color: #2B4A6B;
+}
+.insight .ico {
+  flex: none; font-weight: 700; color: #fff; background: #4A90D9;
+  border-radius: 5px; padding: 0 7px; font-size: 11px; line-height: 19px;
+}
+.insight b { color: #1A5FB4; font-weight: 700; }
+
+/* flag */
+.flag-box {
+  font-size: 12px; padding: 16px 20px; background: #FFF8E8;
+  border: 1px solid #F0D878; border-left: 4px solid #E8C84B;
+  border-radius: var(--radius-sm); margin-top: 20px; color: #6B4A00; line-height: 1.9;
+}
+.flag-box strong { font-weight: 700; color: #4A3300; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) {
+  .two-col { grid-template-columns: 1fr; }
+  .report-body { padding: 24px 20px; }
+  .report-header { padding: 28px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="report">
+  <div class="report-header">
+    <h1>低转高项目数据复盘</h1>
+    <p class="subtitle">数据周期：2026年7月 — 2026年12月 ｜ 子项目：洪恩数学思维 / 钧哥数学 ｜ 数据来源：飞书 wiki「月度拍标」sheet</p>
+    <div class="meta-tags">
+      <span class="tag">51,527 线索量</span>
+      <span class="tag">¥1056.7万 GMV</span>
+      <span class="tag">ROI 1.11</span>
+    </div>
+  </div>
+  <div class="report-body">
+
+    <!-- ===== 表1 ===== -->
+    <div class="section">
+      <div class="section-title"><span class="num">1</span>年度进量和达标情况（按子项目）<span class="bar"></span></div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>项目</th><th>目标量级</th><th>线索量</th><th>有效线索</th>
+            <th>线索成本(¥)</th><th>GMV目标(¥)</th><th>GMV实际(¥)</th><th>GMV达成率</th><th>ROI</th><th>退费(¥)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="total"><td>低转高（合计）</td><td>58,726</td><td>51,527</td><td>46,835</td><td>9,545,956</td><td>11,704,266</td><td>10,567,263</td><td class="r-down">90%</td><td class="r-up">1.11</td><td>1,055,921</td></tr>
+          <tr class="sub"><td>— 洪恩数学思维</td><td>50,356</td><td>41,705</td><td>37,013</td><td>6,492,741</td><td>7,717,806</td><td>6,009,870</td><td class="r-down">78%</td><td class="r-down">0.93</td><td>490,025</td></tr>
+          <tr class="sub"><td>— 钧哥数学</td><td>8,370</td><td>9,822</td><td>9,822</td><td>3,053,215</td><td>3,986,460</td><td>4,557,393</td><td class="r-up">114%</td><td class="r-up">1.49</td><td>565,896</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.7;">
+        注：低转高为洪恩数学思维与钧哥数学两个子项目的整体汇总；进量、GMV 等合计指标均为子项目直接相加（无重复计数）。
+      </div>
+      <div class="insight"><span class="ico">结论</span><span>全年累计 GMV <b>¥1056.7万</b>、达成率 <b>90%</b>、ROI <b>1.11</b> 整体未达目标；结构上<b>钧哥数学</b>（达成 114%、ROI 1.49）表现显著优于<b>洪恩数学思维</b>（达成 78%、ROI 0.93），是全年达标的主要拉动力。</span></div>
+    </div>
+
+    <!-- ===== 图1：拆为两图 — 环形完成率 + 营收占比饼图 ===== -->
+    <div class="two-col">
+      <div class="chart-block" style="margin-bottom:0;">
+        <div class="chart-title">图1-A：年度 GMV 完成率</div>
+        <div class="chart-legend">
+          <span><span class="dot" style="background:linear-gradient(180deg,#F07D5A,#E85D3A)"></span>已达成</span>
+          <span><span class="dot" style="background:linear-gradient(180deg,#3DB888,#1A9E6E)"></span>未达成</span>
+        </div>
+        <div class="chart-wrapper" style="height:240px;">
+          <canvas id="chart1a" role="img" aria-label="低转高年度GMV完成率环形图，中心显示90%"></canvas>
+        </div>
+      </div>
+      <div class="chart-block" style="margin-bottom:0;">
+        <div class="chart-title">图1-B：子项目营收占比</div>
+        <div class="chart-legend">
+          <span><span class="dot" style="background:linear-gradient(180deg,#4A90D9,#1A5FB4)"></span>洪恩数学思维</span>
+          <span><span class="dot" style="background:linear-gradient(180deg,#E8A84B,#C77B1F)"></span>钧哥数学</span>
+        </div>
+        <div class="chart-wrapper" style="height:240px;">
+          <canvas id="chart1b" role="img" aria-label="洪恩数学思维与钧哥数学营收占比饼图"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 图2：ROI与达成率 ===== -->
+    <div class="chart-block">
+      <div class="chart-title">图2：子项目年度 ROI 与 GMV 达成率对比</div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background:linear-gradient(180deg,#8A7BD8,#6B5BC7)"></span>ROI</span>
+        <span><span class="dot" style="background:linear-gradient(180deg,#E8A84B,#C77B1F)"></span>GMV达成率</span>
+        <span><span class="line" style="background:var(--text-3)"></span>目标线 (ROI=1.0 / 达成率=100%)</span>
+      </div>
+      <div class="chart-wrapper" style="height:280px;">
+        <canvas id="chart2" role="img" aria-label="洪恩数学思维与钧哥数学ROI及GMV达成率对比"></canvas>
+      </div>
+    </div>
+
+    <!-- ===== 表2 ===== -->
+    <div class="section">
+      <div class="section-title"><span class="num">2</span>月度达标和进量情况（低转高合计）<span class="bar"></span></div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>月份</th><th>目标量级</th><th>线索量</th><th>有效线索</th>
+            <th>量级完成度</th><th>线索成本(¥)</th><th>GMV目标(¥)</th><th>GMV实际(¥)</th><th>GMV达成率</th><th>ROI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>7月</td><td>2,000</td><td>1,477</td><td>—</td><td class="r-down">74%</td><td>177,613</td><td>448,160</td><td>80,520</td><td class="r-down">18%</td><td class="r-down">0.45</td></tr>
+          <tr><td>8月</td><td>2,830</td><td>2,635</td><td>2,269</td><td class="r-down">93%</td><td>276,619</td><td>391,439</td><td>209,440</td><td class="r-down">54%</td><td class="r-down">0.76</td></tr>
+          <tr><td>9月</td><td>5,530</td><td>3,881</td><td>3,512</td><td class="r-down">70%</td><td>457,184</td><td>566,373</td><td>640,760</td><td class="r-up">113%</td><td class="r-up">1.40</td></tr>
+          <tr><td>10月</td><td>13,116</td><td>10,498</td><td>10,002</td><td class="r-down">80%</td><td>1,607,137</td><td>1,949,486</td><td>2,077,280</td><td class="r-up">107%</td><td class="r-up">1.29</td></tr>
+          <tr><td>11月</td><td>25,470</td><td>24,571</td><td>22,987</td><td class="r-up">96%</td><td>5,192,023</td><td>6,236,934</td><td>5,513,683</td><td class="r-down">88%</td><td class="r-up">1.06</td></tr>
+          <tr><td>12月</td><td>9,780</td><td>8,465</td><td>8,065</td><td class="r-down">87%</td><td>1,835,380</td><td>2,111,874</td><td>2,045,580</td><td class="r-down">97%</td><td class="r-up">1.11</td></tr>
+          <tr class="total"><td>年度合计</td><td>58,726</td><td>51,527</td><td>46,835</td><td class="r-up">88%</td><td>9,545,956</td><td>11,704,266</td><td>10,567,263</td><td class="r-down">90%</td><td class="r-up">1.11</td></tr>
+        </tbody>
+      </table>
+      <div class="insight"><span class="ico">结论</span><span>进量在 <b>11月</b> 达到峰值（线索 2.46万、GMV ¥551万），<b>9–10月</b> GMV 达成率连续超 100%；但 <b>7–8月</b> 低位起步（达成仅 18%/54%）与 <b>12月</b> 线索达成率回落至 87%，共同拖累全年达成停在 90%。</span></div>
+    </div>
+
+    <!-- ===== 图3：月度趋势 ===== -->
+    <div class="chart-block">
+      <div class="chart-title">图3：月度 GMV 目标 vs 实际 & ROI 趋势</div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background:linear-gradient(180deg,#A0C4E0,#7BAFD4)"></span>GMV目标</span>
+        <span><span class="dot" style="background:linear-gradient(180deg,#F07D5A,#E85D3A)"></span>GMV实际</span>
+        <span><span class="dot" style="background:linear-gradient(180deg,#3DB888,#1A9E6E)"></span>线索成本</span>
+        <span><span class="line" style="background:#6B5BC7"></span>ROI (右轴)</span>
+      </div>
+      <div class="chart-wrapper" style="height:340px;">
+        <canvas id="chart3" role="img" aria-label="低转高项目月度GMV目标实际及ROI趋势组合图"></canvas>
+      </div>
+    </div>
+
+    <!-- ===== 图4：完成度vs达成率 ===== -->
+    <div class="chart-block">
+      <div class="chart-title">图4：月度量级完成度 vs GMV 达成率</div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background:linear-gradient(180deg,#5BA3E0,#378ADD)"></span>量级完成度</span>
+        <span><span class="dot" style="background:linear-gradient(180deg,#F07D5A,#E85D3A)"></span>GMV达成率</span>
+        <span><span class="line" style="background:var(--text-3)"></span>100%达标线</span>
+      </div>
+      <div class="chart-wrapper" style="height:280px;">
+        <canvas id="chart4" role="img" aria-label="月度量级完成度与GMV达成率对比"></canvas>
+      </div>
+    </div>
+
+    <!-- ===== 表3 ===== -->
+    <div class="section">
+      <div class="section-title"><span class="num">3</span>近两期核心数据对比（1126期 vs 1203期）<span class="bar"></span></div>
+      <div class="tbl-scroll">
+      <table class="tbl tbl-dense">
+        <thead>
+          <tr>
+            <th>项目</th><th>目标量级</th><th>线索量</th><th>有效线索</th><th>线索达成率</th>
+            <th>线索成本(¥)</th><th>GMV目标(¥)</th><th>GMV实际(¥)</th><th>GMV达成率</th><th>ROI</th><th>退费后ROI</th><th>退费(¥)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="total"><td>低转高合计 <span style="font-weight:400;color:var(--text-3)">· 1126期</span></td><td>8,700</td><td>9,642</td><td>9,070</td><td class="r-up">111%</td><td>1,908,913</td><td>2,311,722</td><td>2,218,180</td><td class="r-up">96%</td><td class="r-up">1.16</td><td class="r-up">1.04</td><td>241,562</td></tr>
+          <tr class="sub"><td>— 洪恩数学思维</td><td>6,700</td><td>7,675</td><td>7,103</td><td class="r-up">115%</td><td>1,231,379</td><td>1,402,540</td><td>1,079,360</td><td class="r-down">77%</td><td class="r-down">0.88</td><td class="r-down">0.81</td><td>81,640</td></tr>
+          <tr class="sub"><td>— 钧哥数学</td><td>2,000</td><td>1,967</td><td>1,967</td><td class="r-down">98%</td><td>677,534</td><td>909,182</td><td>1,138,820</td><td class="r-up">125%</td><td class="r-up">1.68</td><td class="r-up">1.44</td><td>159,922</td></tr>
+          <tr class="gap-row"><td colspan="12"></td></tr>
+          <tr class="total"><td>低转高合计 <span style="font-weight:400;color:var(--text-3)">· 1203期</span></td><td>9,780</td><td>8,465</td><td>8,065</td><td class="r-down">87%</td><td>1,835,380</td><td>2,111,874</td><td>2,045,580</td><td class="r-up">97%</td><td class="r-up">1.11</td><td class="r-up">1.10</td><td>18,000</td></tr>
+          <tr class="sub"><td>— 洪恩数学思维</td><td>7,780</td><td>6,939</td><td>6,539</td><td class="r-down">89%</td><td>1,272,956</td><td>1,355,174</td><td>1,197,300</td><td class="r-down">88%</td><td class="r-down">0.94</td><td class="r-down">0.93</td><td>14,320</td></tr>
+          <tr class="sub"><td>— 钧哥数学</td><td>2,000</td><td>1,526</td><td>1,526</td><td class="r-down">76%</td><td>562,424</td><td>756,700</td><td>848,280</td><td class="r-up">112%</td><td class="r-up">1.51</td><td class="r-up">1.50</td><td>3,680</td></tr>
+          <tr class="gap-row"><td colspan="12"></td></tr>
+          <tr class="delta"><td>环比变化</td><td>+12.4%</td><td>-12.2%</td><td>-11.1%</td><td>-24pp</td><td>-3.9%</td><td>-8.6%</td><td>-7.8%</td><td>+1pp</td><td>-0.05</td><td>+0.07</td><td>-92.5%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="insight"><span class="ico">结论</span><span>1203期较1126期<b>量减质稳</b>：线索 −12.2%、GMV −7.8%，但达成率逆势升至 <b>97%</b>、ROI 1.11；退费骤降 92.5%（¥24.2万→¥1.8万）使退后 ROI 由 1.04 升至 <b>1.10</b>，洪恩达成率大幅改善（77%→88%）是主要亮点。</span></div>
+    </div>
+
+    <!-- ===== 图5+6 ===== -->
+    <div class="two-col">
+      <div class="chart-block" style="margin-bottom:0;">
+        <div class="chart-title">图5：近两期子项目 GMV 对比</div>
+        <div class="chart-legend">
+          <span><span class="dot" style="background:linear-gradient(180deg,#A0C4E0,#7BAFD4)"></span>1126期</span>
+          <span><span class="dot" style="background:linear-gradient(180deg,#F07D5A,#E85D3A)"></span>1203期</span>
+        </div>
+        <div class="chart-wrapper" style="height:240px;">
+          <canvas id="chart5" role="img" aria-label="1126期与1203期洪恩数学思维与钧哥数学GMV对比"></canvas>
+        </div>
+      </div>
+      <div class="chart-block" style="margin-bottom:0;">
+        <div class="chart-title">图6：近两期子项目 ROI 与退费后 ROI 对比</div>
+        <div class="chart-legend">
+          <span><span class="dot" style="background:#8A7BD8"></span>1126期 ROI</span>
+          <span><span class="dot" style="background:#C9C2EC"></span>1126期 退后</span>
+          <span><span class="dot" style="background:#C77B1F"></span>1203期 ROI</span>
+          <span><span class="dot" style="background:#EFCF94"></span>1203期 退后</span>
+          <span><span class="line" style="background:var(--text-3)"></span>目标线 ROI=1.0</span>
+        </div>
+        <div class="chart-wrapper" style="height:240px;">
+          <canvas id="chart6" role="img" aria-label="1126期与1203期洪恩数学思维与钧哥数学ROI及退费后ROI对比"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 表4：1203期分项目分渠道 ===== -->
+    <div class="section" style="margin-top:32px;">
+      <div class="section-title"><span class="num">4</span>1203期分项目分渠道数据<span class="bar"></span></div>
+      <div class="tbl-scroll">
+      <table class="tbl tbl-dense">
+        <thead>
+          <tr>
+            <th>项目 / 渠道</th><th>目标量级</th><th>线索量</th><th>有效线索</th><th>线索达成率</th>
+            <th>线索成本(¥)</th><th>GMV目标(¥)</th><th>GMV实际(¥)</th><th>GMV达成率</th><th>ROI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="total"><td>低转高（合计）</td><td>9,780</td><td>8,465</td><td>8,065</td><td class="r-down">87%</td><td>1,835,380</td><td>2,111,874</td><td>2,045,580</td><td class="r-up">97%</td><td class="r-up">1.11</td></tr>
+          <tr class="sub proj"><td>洪恩数学思维</td><td>7,780</td><td>6,939</td><td>6,539</td><td class="r-down">89%</td><td>1,272,956</td><td>1,355,174</td><td>1,197,300</td><td class="r-down">88%</td><td class="r-down">0.94</td></tr>
+          <tr class="sub ch"><td>└ 商务渠道</td><td>4,100</td><td>3,996</td><td>3,596</td><td class="r-down">97%</td><td>483,408</td><td>531,749</td><td>390,380</td><td class="r-down">73%</td><td class="r-down">0.81</td></tr>
+          <tr class="sub ch"><td>└ 小红书渠道</td><td>1,000</td><td>1,135</td><td>1,135</td><td class="r-up">114%</td><td>459,662</td><td>620,543</td><td>496,220</td><td class="r-down">80%</td><td class="r-up">1.08</td></tr>
+          <tr class="sub ch"><td>└ 0元留资渠道</td><td>2,180</td><td>1,733</td><td>1,733</td><td class="r-down">79%</td><td>321,636</td><td>192,982</td><td>299,960</td><td class="r-up">155%</td><td class="r-down">0.93</td></tr>
+          <tr class="sub ch"><td>└ KOC渠道</td><td>500</td><td>75</td><td>75</td><td class="r-down">15%</td><td>8,250</td><td>9,900</td><td>10,740</td><td class="r-up">108%</td><td class="r-up">1.30</td></tr>
+          <tr class="sub proj"><td>钧哥数学</td><td>2,000</td><td>1,526</td><td>1,526</td><td class="r-down">76%</td><td>562,424</td><td>756,700</td><td>848,280</td><td class="r-up">112%</td><td class="r-up">1.51</td></tr>
+          <tr class="sub ch"><td>└ 小红书渠道</td><td>1,800</td><td>1,383</td><td>1,383</td><td class="r-down">77%</td><td>545,274</td><td>736,120</td><td>764,060</td><td class="r-up">104%</td><td class="r-up">1.40</td></tr>
+          <tr class="sub ch"><td>└ KOC渠道</td><td>200</td><td>143</td><td>143</td><td class="r-down">72%</td><td>17,150</td><td>20,580</td><td>84,220</td><td class="r-up">409%</td><td class="r-up">4.91</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="insight"><span class="ico">结论</span><span><b>钧哥KOC</b>以达成 409%、ROI <b>4.91</b> 领跑全渠道，但线索仅 143 条、规模偏小；<b>洪恩KOC</b> 线索达成率仅 <b>15%</b>（目标500/实到75）为最大短板，洪恩商务、小红书达成率均不足 80%，是洪恩整体未达标的症结。</span></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.7;">
+        说明：项目汇总 = 各子渠道之和（线索量/成本/GMV已校验一致）；线索达成率 = 线索量 / 目标量级，KOC渠道原表量级完成度为空，此处按同口径补算。
+      </div>
+    </div>
+
+    <!-- ===== 图7：1203期各渠道达成率与ROI ===== -->
+    <div class="chart-block" style="margin-top:16px;">
+      <div class="chart-title">图7：1203期各渠道 GMV 达成率与 ROI</div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background:linear-gradient(180deg,#F07D5A,#E85D3A)"></span>GMV达成率</span>
+        <span><span class="dot" style="background:linear-gradient(180deg,#8A7BD8,#6B5BC7)"></span>ROI</span>
+        <span><span class="line" style="background:var(--text-3)"></span>达标线 100% / ROI=1.0</span>
+      </div>
+      <div class="chart-wrapper" style="height:340px;">
+        <canvas id="chart7" role="img" aria-label="1203期各子渠道GMV达成率与ROI对比"></canvas>
+      </div>
+    </div>
+
+    <!-- ===== flag ===== -->
+    <div class="flag-box">
+      <strong>⚠️ 数据质量 flag：</strong><br>
+      ① 低转高为整体项目，包含洪恩数学思维与钧哥数学两个子项目；本次更新退费已拆分至子项目层级（1112/1119期洪恩、钧哥均有独立退费记录）；<br>
+      ② 7-8月「有效线索」字段缺失（D列空值），年度有效线索合计仅从9月起计；<br>
+      ③ <strong style="color:#E85D3A;">1203期GMV已产出</strong>（低转高¥204.6万），12月累计1期，年度达成率90%、ROI 1.11；<br>
+      ④ 1203期线索8,465条（线索达成率87%）、GMV达成率97%、ROI 1.11，较1126期线索−12.2%、GMV−7.8%，达成率持平（+1pp）；<br>
+      ⑤ 钧哥数学 ROI 持续领先（1126期1.68/1203期1.51），退费后ROI为1.44/1.50，1203期退费极低（¥1.8万）使退后ROI几乎无损；<br>
+      ⑥ 退费后ROI =（GMV实际 − 退费）/ 线索成本。1203期低转高退费后ROI 1.10（原1.11），洪恩0.93（原0.94）；<br>
+      ⑦ 各期退费数据以最新飞表为准（1105期¥29.3万、1112期¥24.7万、1119期¥25.6万、1126期¥24.2万、1203期¥1.8万）；<br>
+      ⑧ <strong style="color:#E85D3A;">钧哥 KOC 表现异常优异</strong>：1203期 GMV ¥8.42万、达成率409%、ROI 4.91（全渠道最高），但线索仅143条（线索达成率72%）；洪恩 KOC 线索仅75条（线索达成率15%，目标500），量级缺口显著，建议核对 KOC 线索与 GMV 归属口径。<br>
+      ⑨ <strong style="color:#E85D3A;">新增1203期，飞表退费口径再调整</strong>：1105期23.8万→29.3万、1112期20.5万→24.7万、1119期20.3万→25.6万、1126期12.5万→24.2万，1203期1.8万；GMV实际均未变。建议业务侧确认退费口径调整原因。
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== 注册数据标签插件（全局）=====
+if (typeof ChartDataLabels !== 'undefined') { Chart.register(ChartDataLabels); }
+// ===== 全局辅助 =====
+const fmtWan = function(v) { return '¥' + (v/10000).toFixed(1) + '万'; };
+const gridColor = 'rgba(26,34,51,0.05)';
+const tickFont = { size: 11, family: '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif' };
+const tickFontSm = { size: 10.5, family: '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif' };
+
+// 渐变色生成器
+function grad(ctx, area, c1, c2) {
+  if (!area) return c2;
+  const g = ctx.createLinearGradient(0, area.top, 0, area.bottom);
+  g.addColorStop(0, c1);
+  g.addColorStop(1, c2);
+  return g;
+}
+// 柱顶标签默认配置
+const topLabel = function(formatter, color) {
+  return {
+    display: true,
+    anchor: 'end', align: 'top',
+    color: color || '#5a6577',
+    font: { size: 11, weight: 'bold', family: '-apple-system, "PingFang SC", sans-serif' },
+    formatter: formatter,
+    offset: 4
+  };
+};
+// 柱内标签配置
+const centerLabel = function(formatter, color) {
+  return {
+    display: true,
+    anchor: 'center', align: 'center',
+    color: color || '#fff',
+    font: { size: 11, weight: 'bold', family: '-apple-system, "PingFang SC", sans-serif' },
+    formatter: formatter,
+    textAlign: 'center'
+  };
+};
+// tooltip 统一样式
+const tooltipStyle = {
+  backgroundColor: 'rgba(26,34,51,0.92)',
+  titleColor: '#fff', bodyColor: 'rgba(255,255,255,0.9)',
+  titleFont: { size: 12, weight: 'bold' }, bodyFont: { size: 11 },
+  padding: 10, cornerRadius: 8, displayColors: true, boxPadding: 4
+};
+
+// ===== 图1-A：年度GMV完成率（环形图） =====
+const g1Target = 11704266, g1Actual = 10567263;
+const g1Gap = g1Target - g1Actual;
+const g1Rate = g1Actual / g1Target;
+// 中心文字插件
+const centerTextPlugin = {
+  id: 'centerText',
+  afterDraw: function(chart) {
+    const opt = chart.config.options.plugins.centerText;
+    if (!opt || !opt.display) return;
+    const { ctx, chartArea } = chart;
+    const cx = (chartArea.left + chartArea.right) / 2;
+    const cy = (chartArea.top + chartArea.bottom) / 2;
+    ctx.save();
+    // 主数值
+    ctx.fillStyle = opt.color || '#1a2233';
+    ctx.font = '700 30px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(opt.text, cx, cy - 8);
+    // 副标题
+    ctx.fillStyle = '#9aa3b2';
+    ctx.font = '500 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(opt.subtext || '', cx, cy + 16);
+    ctx.restore();
+  }
+};
+new Chart(document.getElementById('chart1a'), {
+  type: 'doughnut',
+  data: {
+    labels: ['已达成', '未达成'],
+    datasets: [{
+      data: [g1Actual, g1Gap],
+      backgroundColor: function(ctx) {
+        const chart = ctx.chart;
+        const a = chart.chartArea;
+        if (!a) return '#E85D3A';
+        if (ctx.dataIndex === 0) {
+          const g = chart.ctx.createLinearGradient(0, a.top, 0, a.bottom);
+          g.addColorStop(0, '#F07D5A'); g.addColorStop(1, '#E85D3A'); return g;
+        }
+        const g2 = chart.ctx.createLinearGradient(0, a.top, 0, a.bottom);
+        g2.addColorStop(0, '#3DB888'); g2.addColorStop(1, '#1A9E6E'); return g2;
+      },
+      borderWidth: 0,
+      spacing: 2,
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '68%',
+    layout: { padding: 6 },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: {
+        label: function(c) {
+          const v = c.parsed;
+          return c.label + '：¥' + v.toLocaleString() + ' (' + (v/g1Target*100).toFixed(1) + '%)';
+        }
+      } },
+      datalabels: {
+        display: function(ctx) { return ctx.dataIndex === 0; },
+        color: '#fff', font: { size: 11, weight: 'bold' },
+        anchor: 'center', align: 'center',
+        formatter: function(v) { return fmtWan(v); },
+        textAlign: 'center'
+      },
+      centerText: { display: true, text: (g1Rate*100).toFixed(0)+'%', subtext: 'GMV完成率', color: '#1A9E6E' }
+    }
+  },
+  plugins: [centerTextPlugin]
+});
+
+// ===== 图1-B：子项目营收占比（饼图） =====
+const g1bData = [
+  { name: '洪恩数学思维', value: 6009870, c1: '#4A90D9', c2: '#1A5FB4' },
+  { name: '钧哥数学', value: 4557393, c1: '#E8A84B', c2: '#C77B1F' }
+];
+const g1bTotal = g1bData.reduce(function(s,d){ return s + d.value; }, 0);
+new Chart(document.getElementById('chart1b'), {
+  type: 'pie',
+  data: {
+    labels: g1bData.map(function(d){ return d.name; }),
+    datasets: [{
+      data: g1bData.map(function(d){ return d.value; }),
+      backgroundColor: function(ctx) {
+        const chart = ctx.chart;
+        const a = chart.chartArea;
+        if (!a) return g1bData[ctx.dataIndex].c2;
+        const d = g1bData[ctx.dataIndex];
+        const g = chart.ctx.createLinearGradient(0, a.top, 0, a.bottom);
+        g.addColorStop(0, d.c1); g.addColorStop(1, d.c2); return g;
+      },
+      borderWidth: 2, borderColor: '#fff',
+      spacing: 2, hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: 6 },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: {
+        label: function(c) {
+          const v = c.parsed;
+          return c.label + '：¥' + v.toLocaleString() + ' (' + (v/g1bTotal*100).toFixed(1) + '%)';
+        }
+      } },
+      datalabels: {
+        display: true, color: '#fff',
+        font: { size: 12, weight: 'bold', family: '-apple-system, "PingFang SC", sans-serif' },
+        anchor: 'center', align: 'center', textAlign: 'center',
+        formatter: function(v, ctx) {
+          const pct = (v / g1bTotal * 100).toFixed(1);
+          const name = ctx.chart.data.labels[ctx.dataIndex].replace('数学思维','').replace('数学','');
+          return [name, pct + '%'];
+        }
+      }
+    }
+  }
+});
+
+// ===== 图2：ROI与达成率 =====
+new Chart(document.getElementById('chart2'), {
+  type: 'bar',
+  data: {
+    labels: ['洪恩数学思维','钧哥数学'],
+    datasets: [
+      { label: 'ROI', data: [0.93, 1.49],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#8A7BD8', '#6B5BC7'); },
+        borderRadius: 5, borderSkipped: false, yAxisID: 'y', barPercentage: 0.55,
+        datalabels: topLabel(function(v){ return v.toFixed(2); }, '#6B5BC7') },
+      { label: 'GMV达成率', data: [0.78, 1.14],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#E8A84B', '#C77B1F'); },
+        borderRadius: 5, borderSkipped: false, yAxisID: 'y1', barPercentage: 0.55,
+        datalabels: topLabel(function(v){ return (v*100).toFixed(0)+'%'; }, '#C77B1F') }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 20 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: {
+        label: function(c) { return c.dataset.label==='ROI' ? c.dataset.label+': '+c.parsed.y.toFixed(2) : c.dataset.label+': '+(c.parsed.y*100).toFixed(0)+'%'; }
+      } }
+    },
+    scales: {
+      x: { ticks: { font: { size: 12, weight: '600' } }, grid: { display: false } },
+      y: { position: 'left', min: 0, max: 2, title: { display: true, text: 'ROI', font: tickFontSm, color: '#6B5BC7' },
+        ticks: { font: tickFontSm, color: '#9aa3b2', callback: function(v){return v.toFixed(1)} }, grid: { color: gridColor } },
+      y1: { position: 'right', min: 0, max: 1.8, title: { display: true, text: 'GMV达成率', font: tickFontSm, color: '#C77B1F' },
+        ticks: { font: tickFontSm, color: '#9aa3b2', callback: function(v){return (v*100).toFixed(0)+'%'} }, grid: { drawOnChartArea: false } }
+    }
+  }
+});
+
+// ===== 图3：月度趋势组合图 =====
+new Chart(document.getElementById('chart3'), {
+  data: {
+    labels: ['7月','8月','9月','10月','11月','12月'],
+    datasets: [
+      { type: 'bar', label: 'GMV目标', data: [448160, 391439, 566373, 1949486, 6236934, 2111874],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#A0C4E0', '#7BAFD4'); },
+        borderRadius: 3, borderSkipped: false, yAxisID: 'y', order: 4, barPercentage: 0.7,
+        datalabels: { display: false } },
+      { type: 'bar', label: 'GMV实际', data: [80520, 209440, 640760, 2077280, 5513683, 2045580],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#F07D5A', '#E85D3A'); },
+        borderRadius: 3, borderSkipped: false, yAxisID: 'y', order: 3, barPercentage: 0.7,
+        datalabels: topLabel(function(v){ return (v/10000).toFixed(0)+'万'; }, '#E85D3A') },
+      { type: 'bar', label: '线索成本', data: [177613, 276619, 457184, 1607137, 5192023, 1835380],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#3DB888', '#1A9E6E'); },
+        borderRadius: 3, borderSkipped: false, yAxisID: 'y', order: 2, barPercentage: 0.7,
+        datalabels: { display: false } },
+      { type: 'line', label: 'ROI', data: [0.45, 0.76, 1.40, 1.29, 1.06, 1.11],
+        borderColor: '#6B5BC7', backgroundColor: '#6B5BC7', borderWidth: 2.5,
+        pointRadius: 6, pointHoverRadius: 8, pointBackgroundColor: '#fff', pointBorderColor: '#6B5BC7', pointBorderWidth: 2.5,
+        yAxisID: 'y1', order: 1, tension: 0.35,
+        datalabels: { display: true, anchor: 'end', align: 'top', color: '#6B5BC7', font: { size: 11, weight: 'bold' }, formatter: function(v){ return v.toFixed(2); }, offset: 4 } }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 20, bottom: 4 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: {
+        label: function(c) { return c.dataset.label==='ROI' ? c.dataset.label+': '+c.parsed.y.toFixed(2) : c.dataset.label+': '+fmtWan(c.parsed.y); }
+      } }
+    },
+    scales: {
+      x: { ticks: { font: { size: 12, weight: '600' } }, grid: { display: false } },
+      y: { position: 'left', ticks: { font: tickFontSm, color: '#9aa3b2', callback: fmtWan }, grid: { color: gridColor },
+        title: { display: true, text: '金额', font: tickFontSm, color: '#9aa3b2' } },
+      y1: { position: 'right', min: 0, max: 2, ticks: { font: tickFontSm, color: '#9aa3b2', callback: function(v){return v.toFixed(2)} },
+        grid: { drawOnChartArea: false }, title: { display: true, text: 'ROI', font: tickFontSm, color: '#6B5BC7' } }
+    }
+  }
+});
+
+// ===== 图4：完成度 vs 达成率 =====
+new Chart(document.getElementById('chart4'), {
+  type: 'bar',
+  data: {
+    labels: ['7月','8月','9月','10月','11月','12月'],
+    datasets: [
+      { label: '量级完成度', data: [0.74, 0.93, 0.70, 0.80, 0.96, 0.87],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#5BA3E0', '#378ADD'); },
+        borderRadius: 4, borderSkipped: false, barPercentage: 0.6,
+        datalabels: topLabel(function(v){ return (v*100).toFixed(0)+'%'; }, '#378ADD') },
+      { label: 'GMV达成率', data: [0.18, 0.54, 1.13, 1.07, 0.88, 0.97],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#F07D5A', '#E85D3A'); },
+        borderRadius: 4, borderSkipped: false, barPercentage: 0.6,
+        datalabels: topLabel(function(v){ return (v*100).toFixed(0)+'%'; }, '#E85D3A') }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 20 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: { label: function(c) { return c.dataset.label+': '+(c.parsed.y*100).toFixed(0)+'%'; } } }
+    },
+    scales: {
+      x: { ticks: { font: { size: 12, weight: '600' } }, grid: { display: false } },
+      y: { min: 0, max: 1.5, ticks: { font: tickFontSm, color: '#9aa3b2', callback: function(v){return (v*100).toFixed(0)+'%'} },
+        grid: { color: gridColor }, title: { display: true, text: '达成率', font: tickFontSm, color: '#9aa3b2' } }
+    }
+  }
+});
+
+// ===== 图5：近两期GMV对比 =====
+new Chart(document.getElementById('chart5'), {
+  type: 'bar',
+  data: {
+    labels: ['洪恩数学思维','钧哥数学'],
+    datasets: [
+      { label: '1126期', data: [1079360, 1138820],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#A0C4E0', '#7BAFD4'); },
+        borderRadius: 4, borderSkipped: false, barPercentage: 0.6,
+        datalabels: topLabel(function(v){ return (v/10000).toFixed(0)+'万'; }, '#5a6577') },
+      { label: '1203期', data: [1197300, 848280],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#F07D5A', '#E85D3A'); },
+        borderRadius: 4, borderSkipped: false, barPercentage: 0.6,
+        datalabels: topLabel(function(v){ return (v/10000).toFixed(0)+'万'; }, '#5a6577') }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 18 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: { label: function(c) { return c.dataset.label+': '+fmtWan(c.parsed.y); } } }
+    },
+    scales: {
+      x: { ticks: { font: { size: 11, weight: '600' }, maxRotation: 0, minRotation: 0 }, grid: { display: false } },
+      y: { ticks: { font: tickFontSm, color: '#9aa3b2', callback: fmtWan }, grid: { color: gridColor } }
+    }
+  }
+});
+
+// ===== 图6：近两期ROI与退费后ROI对比 =====
+const roiTargetLine = {
+  id: 'roiTargetLine',
+  afterDatasetsDraw: function(chart) {
+    const { ctx, chartArea, scales } = chart;
+    const y = scales.y.getPixelForValue(1.0);
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#8b93a1';
+    ctx.moveTo(chartArea.left, y);
+    ctx.lineTo(chartArea.right, y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#8b93a1';
+    ctx.font = '10px -apple-system, "PingFang SC", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('目标线 1.0', chartArea.right - 4, y - 4);
+    ctx.restore();
+  }
+};
+new Chart(document.getElementById('chart6'), {
+  type: 'bar',
+  data: {
+    labels: ['洪恩数学思维','钧哥数学'],
+    datasets: [
+      { label: '1126期 ROI', data: [0.88, 1.68],
+        backgroundColor: '#8A7BD8', borderRadius: 3, borderSkipped: false, barPercentage: 0.85, categoryPercentage: 0.7,
+        datalabels: topLabel(function(v){ return v.toFixed(2); }, '#6B5BC7') },
+      { label: '1126期 退后', data: [0.81, 1.44],
+        backgroundColor: '#C9C2EC', borderRadius: 3, borderSkipped: false, barPercentage: 0.85, categoryPercentage: 0.7,
+        datalabels: topLabel(function(v){ return v.toFixed(2); }, '#8A7BD8') },
+      { label: '1203期 ROI', data: [0.94, 1.51],
+        backgroundColor: '#C77B1F', borderRadius: 3, borderSkipped: false, barPercentage: 0.85, categoryPercentage: 0.7,
+        datalabels: topLabel(function(v){ return v.toFixed(2); }, '#C77B1F') },
+      { label: '1203期 退后', data: [0.93, 1.50],
+        backgroundColor: '#EFCF94', borderRadius: 3, borderSkipped: false, barPercentage: 0.85, categoryPercentage: 0.7,
+        datalabels: topLabel(function(v){ return v.toFixed(2); }, '#B8862A') }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 18 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: { label: function(c) { return c.dataset.label+': '+c.parsed.y.toFixed(2); } } }
+    },
+    scales: {
+      x: { ticks: { font: { size: 11, weight: '600' }, maxRotation: 0, minRotation: 0 }, grid: { display: false } },
+      y: { min: 0, max: 2, ticks: { font: tickFontSm, color: '#9aa3b2', callback: function(v){return v.toFixed(1)} },
+        grid: { color: gridColor }, title: { display: true, text: 'ROI', font: tickFontSm, color: '#9aa3b2' } }
+    }
+  },
+  plugins: [roiTargetLine]
+});
+
+// ===== 图7：1203期各渠道GMV达成率与ROI =====
+const chLabels = ['洪恩-商务','洪恩-小红书','洪恩-0元留资','洪恩-KOC','钧哥-小红书','钧哥-KOC'];
+new Chart(document.getElementById('chart7'), {
+  type: 'bar',
+  data: {
+    labels: chLabels,
+    datasets: [
+      { label: 'GMV达成率', data: [0.73, 0.80, 1.55, 1.08, 1.04, 4.09],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#F07D5A', '#E85D3A'); },
+        borderRadius: 4, borderSkipped: false, yAxisID: 'y', barPercentage: 0.6,
+        datalabels: topLabel(function(v){ return (v*100).toFixed(0)+'%'; }, '#E85D3A') },
+      { label: 'ROI', data: [0.81, 1.08, 0.93, 1.30, 1.40, 4.91],
+        backgroundColor: function(ctx) { const a=ctx.chart.chartArea; return grad(ctx.chart.ctx, a, '#8A7BD8', '#6B5BC7'); },
+        borderRadius: 4, borderSkipped: false, yAxisID: 'y1', barPercentage: 0.6,
+        datalabels: topLabel(function(v){ return v.toFixed(2); }, '#6B5BC7') }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { top: 22 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...tooltipStyle, callbacks: { label: function(c) {
+        return c.dataset.label + ': ' + (c.datasetIndex===0 ? (c.parsed.y*100).toFixed(0)+'%' : c.parsed.y.toFixed(2));
+      } } }
+    },
+    scales: {
+      x: { ticks: { font: { size: 10.5, weight: '600' }, maxRotation: 0, minRotation: 0 }, grid: { display: false } },
+      y: { position: 'left', min: 0, max: 4.5,
+        title: { display: true, text: 'GMV达成率', font: tickFontSm, color: '#E85D3A' },
+        ticks: { font: tickFontSm, color: '#E85D3A', callback: function(v){ return (v*100)+'%'; } },
+        grid: { color: gridColor } },
+      y1: { position: 'right', min: 0, max: 5.5,
+        title: { display: true, text: 'ROI', font: tickFontSm, color: '#6B5BC7' },
+        ticks: { font: tickFontSm, color: '#6B5BC7', callback: function(v){ return v.toFixed(1); } },
+        grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
